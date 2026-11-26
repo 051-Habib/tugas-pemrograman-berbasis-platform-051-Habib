@@ -26,9 +26,8 @@ pertemuan-02/
         ├── tugas-mandiri-2-status-code.md
         ├── tugas-mandiri-3-request-response.md
         ├── tugas-mandiri-4-postman-curl.md
-        └── tugas-mandiri-5-sql-vs-orm.md
-
-
+        └── tugas-mandiri-5-sql-vs-orm.md    
+        
 Pertemuan-03/
 │
 ├── tugas-mandiri/
