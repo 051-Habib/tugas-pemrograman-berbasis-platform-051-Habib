@@ -56,6 +56,8 @@ export function requireRole(role) {
 
 ![01-test-awal](Bukti/01-test-awal.png)
 
+*Gambar 1. Test awal tanpa database. Perhatikan ringkasan: 4 pass, 0 fail, 1 skipped (MySQL).*
+
 ### Latihan 1: Guard ADMIN dibuat selalu lolos
 
 Perubahan sementara pada `requireRole`:
@@ -73,7 +75,11 @@ if (false && req.user.role !== role) return next(new HttpError(403, 'Akses ditol
 
 ![02-guard-rusak](Bukti/02-guard-rusak.png)
 
+*Gambar 2. Guard ADMIN dirusak. Perhatikan `false &&` pada `auth.js` baris 27 dan error `201 !== 403` di terminal.*
+
 ![03-guard-pulih](Bukti/03-guard-pulih.png)
+
+*Gambar 3. Test setelah guard dikembalikan: 4 pass, 0 fail, 1 skipped.*
 
 ### Latihan 2: Register dengan role ADMIN
 
@@ -97,7 +103,11 @@ Test bawaan sudah memeriksa status 400. Tambahan berikut juga memeriksa bahwa da
 
 ![04-test-register](Bukti/04-test-register.png)
 
+*Gambar 4. Tambahan test register role ADMIN di `api.test.js`, mulai komentar `// Tambahan P7` (baris 44 sampai 58).*
+
 ![04b-test-register-hasil](Bukti/04b-test-register-hasil.png)
+
+*Gambar 5. Hasil test setelah tambahan: 4 pass, 0 fail, 1 skipped.*
 
 ### Test dengan database
 
@@ -106,6 +116,8 @@ Test bawaan sudah memeriksa status 400. Tambahan berikut juga memeriksa bahwa da
 | `RUN_DB_TESTS=1 npm test` | Semua test berjalan dan lulus, 0 skipped | 5 test: 4 pass, **1 fail**, 0 skipped. Test MySQL gagal di `test/mysql.test.js` baris 25: `undefined !== 409` |
 
 ![05-test-db](Bukti/05-test-db.png)
+
+*Gambar 6. Test dengan MySQL: 4 pass, 1 fail. Perhatikan `undefined !== 409` pada `mysql.test.js` baris 25.*
 
 **Analisis:** container database berstatus `Healthy`. Pemeriksaan sebelum baris 25 lolos, yaitu tepat satu request berhasil dan satu peserta tersimpan. Request yang kalah gagal tanpa properti `status`, padahal test mengharapkan 409. Pemeriksaan sesudah baris 25 (pembacaan oleh client kedua dan cascade) tidak sempat dijalankan.
 
