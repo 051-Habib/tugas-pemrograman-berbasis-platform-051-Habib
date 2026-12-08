@@ -43,19 +43,19 @@ npm --prefix lampiran-kode-lengkap/backend run dev
 
 Bukti database hidup (Docker Compose, status healthy di port 3307):
 
-![Setup database](bukti/setup-database.png)
+![Setup database](Bukti/setup-database.png)
 
 *Gambar 1. Container MySQL (Docker Compose) berstatus healthy di port 3307*
 
 Bukti setup backend, bagian 1 (install, generate, db:deploy):
 
-![Setup backend: install, generate, db:deploy](bukti/setup-backend-1.png)
+![Setup backend: install, generate, db:deploy](Bukti/setup-backend-1.png)
 
 *Gambar 2. Hasil npm install, prisma generate, dan db:deploy (tidak ada migrasi tertunda)*
 
 Bukti setup backend, bagian 2 (db:seed):
 
-![Setup backend: db:seed](bukti/setup-backend-2.png)
+![Setup backend: db:seed](Bukti/setup-backend-2.png)
 
 *Gambar 3. Hasil db:seed (3 akun dan 6 jadwal contoh)*
 
@@ -67,7 +67,7 @@ Bukti setup backend, bagian 2 (db:seed):
 | Akun mahasiswa | NIM 2026002 / mhs123 |
 | Hasil `npm run check` | svelte-check found 0 errors and 0 warnings |
 
-![Hasil check web](bukti/check-web.png)
+![Hasil check web](Bukti/check-web.png)
 
 *Gambar 4. svelte-check: 0 errors dan 0 warnings*
 
@@ -166,19 +166,19 @@ Pengamatan: setelah setiap aksi tulis (POST, PUT, DELETE) berhasil, muncul `GET 
 
 Bukti:
 
-![Login admin](bukti/login-admin.png)
+![Login admin](Bukti/login-admin.png)
 
 *Gambar 5. Login admin: login, me, dan GET jadwal berstatus 200, form Jadwal baru tampil*
 
-![Tambah jadwal](bukti/crud-tambah.png)
+![Tambah jadwal](Bukti/crud-tambah.png)
 
 *Gambar 6. Tambah jadwal: POST /jadwal berstatus 201, pesan "Jadwal disimpan"*
 
-![Ubah jadwal](bukti/crud-ubah.png)
+![Ubah jadwal](Bukti/crud-ubah.png)
 
 *Gambar 7. Ubah jadwal: PUT /jadwal/1022 berstatus 200*
 
-![Hapus jadwal](bukti/crud-hapus.png)
+![Hapus jadwal](Bukti/crud-hapus.png)
 
 *Gambar 8. Hapus jadwal: DELETE /jadwal/1022 berstatus 204, daftar menjadi 7 jadwal*
 
@@ -205,11 +205,11 @@ Catatan: di UI mahasiswa, form tambah serta tombol Ubah dan Hapus tidak tampil, 
 
 Bukti:
 
-![Mahasiswa ditolak 403](bukti/mahasiswa-403.png)
+![Mahasiswa ditolak 403](Bukti/mahasiswa-403.png)
 
 *Gambar 9. Mahasiswa mengirim POST /jadwal manual: status 403 "Akses ditolak"*
 
-![Tampilan UI mahasiswa](bukti/ui-mahasiswa.png)
+![Tampilan UI mahasiswa](Bukti/ui-mahasiswa.png)
 
 *Gambar 10. Tampilan mahasiswa: tanpa form admin, hanya tombol Daftar*
 
@@ -223,17 +223,17 @@ Bukti:
 
 Bukti:
 
-![Password salah](bukti/password-salah.png)
+![Password salah](Bukti/password-salah.png)
 
 *Gambar 11. Password salah: POST /auth/login berstatus 401, tombol Masuk aktif lagi*
 
-![Login benar](bukti/login-benar.png)
+![Login benar](Bukti/login-benar.png)
 
 *Gambar 12. Login dengan password benar setelah gagal: POST /auth/login berstatus 200*
 
 Setelah login sebagai admin lalu refresh (F5), halaman kembali ke form Masuk. Hanya `GET /jadwal` yang dikirim ulang (status 304, data belum berubah). Ini karena token hanya disimpan di memori, bukan di localStorage.
 
-![Refresh menghapus sesi](bukti/refresh-logout.png)
+![Refresh menghapus sesi](Bukti/refresh-logout.png)
 
 *Gambar 13. Setelah refresh (F5), halaman kembali ke form Masuk (sesi di memori hilang)*
 
