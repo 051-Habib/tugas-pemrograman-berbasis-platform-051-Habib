@@ -32,7 +32,7 @@ Prasyarat: database MySQL (Docker) aktif, backend dijalankan dengan `npm run dev
 
 Bukti backend aktif dan mengembalikan JSON jadwal (total 8):
 
-![Gambar 1](bukti/01-json-jadwal.png)
+![Gambar 1](Bukti/01-json-jadwal.png)
 
 *Gambar 1. Respons `GET /api/v1/jadwal?limit=100&q=` berisi 8 jadwal (`"total": 8`)*
 
@@ -61,7 +61,7 @@ No issues found! (ran in 17.2s)
 
 Bukti hasil analisis dan pengujian:
 
-![Gambar 2](bukti/02-analyze-test.png)
+![Gambar 2](Bukti/02-analyze-test.png)
 
 *Gambar 2. Hasil `flutter analyze` (No issues found) dan `flutter test` (3 tes lulus)*
 
@@ -121,7 +121,7 @@ Found 3 connected devices:
 
 Bukti daftar perangkat:
 
-![Gambar 3](bukti/03-flutter-devices.png)
+![Gambar 3](Bukti/03-flutter-devices.png)
 
 *Gambar 3. Hasil `flutter devices`: Windows, Chrome, dan Edge terdeteksi*
 
@@ -143,11 +143,11 @@ flutter run -d chrome --web-port=5173 --dart-define=API_URL=http://localhost:300
 
 Aplikasi terbuka di `localhost:5173` dan menampilkan 8 jadwal dengan format jumlah/kapasitas peserta, misalnya "Jaringan & API 0/20", "Kelas Contoh Penuh 1/1", dan "Dasar HTTP dan Routing 1/20". Data sama dengan JSON pada Gambar 1.
 
-![Gambar 4](bukti/04-berhasil-app.png)
+![Gambar 4](Bukti/04-berhasil-app.png)
 
 *Gambar 4. Aplikasi Flutter di Chrome menampilkan 8 jadwal dari backend*
 
-![Gambar 5](bukti/05-berhasil-terminal.png)
+![Gambar 5](Bukti/05-berhasil-terminal.png)
 
 *Gambar 5. Terminal `flutter run` dengan `API_URL=http://localhost:3000/api/v1`*
 
@@ -163,13 +163,13 @@ flutter run -d chrome --web-port=5173 --dart-define=API_URL=http://localhost:399
 
 Setelah tombol "Cari / muat ulang" diklik, daftar jadwal tidak tampil dan aplikasi menampilkan pesan error:
 
-![Gambar 6](bukti/06-gagal-app.png)
+![Gambar 6](Bukti/06-gagal-app.png)
 
 *Gambar 6. Aplikasi menampilkan "Gagal memuat: ClientException: Failed to fetch" untuk `localhost:3999`*
 
 Console Chrome (F12) mencatat kegagalan koneksi:
 
-![Gambar 7](bukti/07-gagal-console.png)
+![Gambar 7](Bukti/07-gagal-console.png)
 
 *Gambar 7. Console Chrome: `net::ERR_CONNECTION_REFUSED` pada `:3999/api/v1/jadwal?limit=100&q=`*
 
@@ -184,7 +184,7 @@ Penjelasan: tidak ada server di port 3999, sehingga tidak ada respons HTTP sama 
 
 Aplikasi dihentikan dengan `q`, lalu dijalankan ulang dengan `API_URL=http://localhost:3000/api/v1`. Hot reload tidak cukup karena `String.fromEnvironment` dibaca saat compile.
 
-![Gambar 8](bukti/08-pulih.png)
+![Gambar 8](Bukti/08-pulih.png)
 
 *Gambar 8. Setelah `API_URL` dipulihkan dan app dijalankan ulang, 8 jadwal tampil kembali*
 
